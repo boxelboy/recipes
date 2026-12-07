@@ -13,7 +13,7 @@ class RecipeController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(): \Inertia\Response|\Inertia\ResponseFactory
+    public function index(): Response|ResponseFactory
     {
         return inertia('Recipe/Index',
             [

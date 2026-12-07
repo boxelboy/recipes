@@ -1,8 +1,12 @@
 <script setup>
 import Recipe from '@/components/Recipe.vue'
+import {onMounted} from "vue";
 
 defineProps({
     recipes: Array,
+})
+onMounted(() => {
+    console.log("Component mounted.")
 })
 
 </script>
