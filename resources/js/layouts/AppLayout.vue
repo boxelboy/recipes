@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup>
 import { Link } from '@inertiajs/vue3';
 import { Moon, Sun, UtensilsCrossed } from '@lucide/vue';
 import { useAppearance } from '@/composables/useAppearance';
@@ -6,7 +6,7 @@ import { index } from '@/routes/recipes';
 
 const { resolvedAppearance, updateAppearance } = useAppearance();
 
-function toggleTheme(): void {
+function toggleTheme() {
     updateAppearance(resolvedAppearance.value === 'dark' ? 'light' : 'dark');
 }
 </script>

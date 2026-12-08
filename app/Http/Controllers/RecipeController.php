@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Recipe;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Inertia\Response;
 use Inertia\ResponseFactory;
 
@@ -26,7 +26,7 @@ class RecipeController extends Controller
      */
     public function create(): Response|ResponseFactory
     {
-        return inertia('Listing/Create');
+        return inertia('Recipe/Create');
     }
 
     /**
@@ -35,20 +35,15 @@ class RecipeController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'beds' => ['required', 'integer', 'between:1,20'],
-            'baths' => ['required', 'integer', 'between:1,10'],
-            'area' => ['required', 'integer', 'between:15,65535'],
-            'city' => ['required', 'string', 'max:255'],
-            'code' => ['required', 'string', 'max:255'],
-            'street' => ['required', 'string', 'max:255'],
-            'street_nr' => ['required', 'string', 'max:255'],
-            'price' => ['required', 'integer', 'min:0'],
+            'title' => ['required', 'string', 'max:255'],
+            'cook_time' => ['required', 'integer', 'between:1,60'],
+            'instructions' => ['required', 'integer'],
         ]);
 
-        $listing = Listing::create($validated);
+        $recipe = Recipe::create($validated);
 
-        return to_route('listing.index')
-            ->with('success', 'Listing created.');
+        return to_route('recipe.index')
+            ->with('success', 'Recipe created.');
     }
 
     /**
@@ -56,9 +51,11 @@ class RecipeController extends Controller
      */
     public function show(Recipe $recipe): Response|ResponseFactory
     {
-        return inertia('Listing/Show',
+        $recipe->load('ingredients');
+
+        return inertia('Recipe/Show',
             [
-                'listing' => $listing,
+                'recipe' => $recipe,
             ]);
     }
 
@@ -101,8 +98,8 @@ class RecipeController extends Controller
     public function destroy(Listing $listing): RedirectResponse
     {
         $listing->delete();
+
         return to_route('listing.index', $listing)
             ->with('success', 'Listing deleted.');
     }
-
 }

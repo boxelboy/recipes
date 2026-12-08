@@ -1,16 +1,14 @@
-<script setup lang="ts">
+<script setup>
 import { Head } from '@inertiajs/vue3';
 import { ChefHat } from '@lucide/vue';
-import Recipe from '@/components/Recipe.vue';
+import Recipes from '@/components/Recipes.vue';
 
-defineProps<{
+defineProps({
     recipes: {
-        id: number;
-        title: string;
-        description: string;
-        cook_time: number;
-    }[];
-}>();
+        type: Array,
+        required: true,
+    },
+});
 </script>
 
 <template>
@@ -29,7 +27,7 @@ defineProps<{
         v-if="recipes.length"
         class="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
     >
-        <Recipe v-for="recipe in recipes" :key="recipe.id" :recipe="recipe" />
+        <Recipes v-for="recipe in recipes" :key="recipe.id" :recipe="recipe" />
     </div>
 
     <div

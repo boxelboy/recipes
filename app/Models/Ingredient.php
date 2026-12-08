@@ -5,12 +5,31 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Validation\Rule;
 
 class Ingredient extends Model
 {
     use HasFactory;
 
     protected $fillable = ['ingredient', 'quantity', 'unit', 'recipe_id'];
+
+    /**
+     * Supported units and their display labels.
+     *
+     * @var array<string, string>
+     */
+    public const array UNITS = [
+        'clove' => 'Clove',
+        'cup' => 'Cup',
+        'g' => 'Grams (g)',
+        'ml' => 'Millilitres (ml)',
+        'packet' => 'Packet',
+        'pinch' => 'Pinch',
+        'slice' => 'Slice',
+        'tin' => 'Tin',
+        'tsp' => 'Teaspoon (tsp)',
+        'tbl' => 'Tablespoon (tbl)',
+    ];
 
     public function recipe(): BelongsTo
     {
@@ -36,7 +55,7 @@ class Ingredient extends Model
     public function rules(): array
     {
         return [
-            'unit' => 'in:cup,g,ml,tsp,tbl', // Example validation rule
+            'unit' => [Rule::in(array_keys(self::UNITS))],
         ];
     }
 }
