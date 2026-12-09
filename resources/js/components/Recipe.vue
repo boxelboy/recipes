@@ -20,10 +20,10 @@ defineProps({
         </h2>
         <ul>
             <li v-for="ingredient in recipe.ingredients" :key="ingredient.id">
-                {{ Math.round(ingredient.quantity*100)/100 }} {{ ingredient.unit }} {{ ingredient.ingredient }}
+                {{ Math.round(ingredient.quantity*100)/100 }} {{ ingredient.unit }}&nbsp;{{ ingredient.ingredient }}
             </li>
         </ul>
-        <p class="line-clamp-3 text-lg text-muted-foreground" v-html="recipe.instructions.replace(/\n/g, '<br>')"></p>
+        <p class="text-lg text-muted-foreground" v-html="recipe.instructions.replace(/\n/g, '<br>')"></p>
         <div
             class="mt-auto flex items-center gap-1.5 pt-2 text-xs font-medium text-muted-foreground"
         >

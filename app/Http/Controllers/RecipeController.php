@@ -13,11 +13,25 @@ class RecipeController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(): Response|ResponseFactory
+    public function index(Request $request): Response|ResponseFactory
     {
+        $search = $request->query('search');
+        $search = is_string($search) ? trim($search) : '';
+
+        $recipes = Recipe::query()
+            ->when($search !== '', function ($query) use ($search) {
+                $query->whereHas('ingredients', function ($query) use ($search) {
+                    $query->where('ingredient', 'like', "%{$search}%");
+                });
+            })
+            ->get();
+
         return inertia('Recipe/Index',
             [
-                'recipes' => Recipe::all(),
+                'recipes' => $recipes,
+                'filters' => [
+                    'search' => $search,
+                ],
             ]);
     }
 
