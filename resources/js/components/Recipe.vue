@@ -8,10 +8,22 @@ defineProps({
         required: true,
     },
 });
+
+function formatAmount(ingredient) {
+    if (ingredient.quantity === null || ingredient.quantity === '') {
+        return '';
+    }
+
+    const quantity = Math.round(ingredient.quantity * 100) / 100;
+
+    return ingredient.unit ? `${quantity} ${ingredient.unit}` : `${quantity}`;
+}
 </script>
 
 <template>
-    <div class="h-2 bg-gradient-to-r from-amber-400 to-rose-500 dark:from-amber-500 dark:to-rose-600" />
+    <div
+        class="h-2 bg-gradient-to-r from-amber-400 to-rose-500 dark:from-amber-500 dark:to-rose-600"
+    />
     <div class="flex flex-1 flex-col gap-3 p-5">
         <h2
             class="text-2xl leading-snug font-semibold tracking-tight group-hover:underline group-hover:underline-offset-4"
@@ -20,10 +32,15 @@ defineProps({
         </h2>
         <ul>
             <li v-for="ingredient in recipe.ingredients" :key="ingredient.id">
-                {{ Math.round(ingredient.quantity*100)/100 }} {{ ingredient.unit }}&nbsp;{{ ingredient.ingredient }}
+                <span v-if="formatAmount(ingredient)"
+                    >{{ formatAmount(ingredient) }}&nbsp;</span
+                >{{ ingredient.ingredient }}
             </li>
         </ul>
-        <p class="text-lg text-muted-foreground" v-html="recipe.instructions.replace(/\n/g, '<br>')"></p>
+        <p
+            class="text-lg text-muted-foreground"
+            v-html="recipe.instructions.replace(/\n/g, '<br>')"
+        ></p>
         <div
             class="mt-auto flex items-center gap-1.5 pt-2 text-xs font-medium text-muted-foreground"
         >
@@ -33,6 +50,4 @@ defineProps({
     </div>
 </template>
 
-<style scoped lang="scss">
-
-</style>
+<style scoped lang="scss"></style>
