@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    'recipe_api' => [
+        'username' => env('API_USER'),
+        'password' => env('API_PWD'),
+        'url' => env('API_URL'),
+        'sign_in_url' => env('API_SIGN_IN'),
+    ],
+
 ];

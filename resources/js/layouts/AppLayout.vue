@@ -2,7 +2,7 @@
 import { Link } from '@inertiajs/vue3';
 import { Moon, Sun, UtensilsCrossed } from '@lucide/vue';
 import { useAppearance } from '@/composables/useAppearance';
-import { index } from '@/routes/recipes';
+import { index, menu } from '@/routes/recipes';
 
 const { resolvedAppearance, updateAppearance } = useAppearance();
 
@@ -31,15 +31,24 @@ function toggleTheme() {
                     Recipes
                 </Link>
 
-                <button
-                    type="button"
-                    class="inline-flex size-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-                    aria-label="Toggle dark mode"
-                    @click="toggleTheme"
-                >
-                    <Sun class="size-5 dark:hidden" />
-                    <Moon class="hidden size-5 dark:block" />
-                </button>
+                <div class="flex items-center gap-4">
+                    <Link
+                        :href="menu()"
+                        class="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                        Menu
+                    </Link>
+
+                    <button
+                        type="button"
+                        class="inline-flex size-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                        aria-label="Toggle dark mode"
+                        @click="toggleTheme"
+                    >
+                        <Sun class="size-5 dark:hidden" />
+                        <Moon class="hidden size-5 dark:block" />
+                    </button>
+                </div>
             </div>
         </header>
 
