@@ -1,6 +1,7 @@
 <script setup>
 import { Link } from '@inertiajs/vue3';
 import { Moon, Sun, UtensilsCrossed } from '@lucide/vue';
+import { Toaster } from '@/components/ui/sonner';
 import { useAppearance } from '@/composables/useAppearance';
 import { index, menu } from '@/routes/recipes';
 
@@ -63,5 +64,7 @@ function toggleTheme() {
         >
             Made with care in the kitchen
         </footer>
+
+        <Toaster />
     </div>
 </template>

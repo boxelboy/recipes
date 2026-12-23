@@ -84,7 +84,13 @@ it('writes the menu ingredients to the shopping api', function () {
 
     Http::fake([
         'https://api.example.test/sign-in' => Http::response(['token' => 'test-token'], 200),
-        'https://api.example.test/notes' => Http::response(['ok' => true], 201),
+        'https://api.example.test/notes*' => function ($request) {
+            if ($request->method() === 'GET') {
+                return Http::response(['content' => ''], 200);
+            }
+
+            return Http::response(['ok' => true], 200);
+        },
     ]);
 
     $recipe = Recipe::factory()->create(['title' => 'Chicken curry']);
@@ -95,9 +101,10 @@ it('writes the menu ingredients to the shopping api', function () {
         ->assertRedirect(route('recipes.menu'));
 
     Http::assertSent(function ($request) {
-        return $request->url() === 'https://api.example.test/notes'
+        return str_starts_with($request->url(), 'https://api.example.test/notes')
+            && $request->method() === 'PATCH'
             && $request->hasHeader('Authorization', 'Bearer test-token')
-            && str_contains((string) $request['text'], 'Chicken curry:')
-            && str_contains((string) $request['text'], '- 500 g Chicken breast');
+            && str_contains((string) $request['content'], 'Chicken curry:')
+            && str_contains((string) $request['content'], '- 500 g Chicken breast');
     });
 });
